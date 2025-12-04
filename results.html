@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results & AI Workflow — BoundaryGuard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BoundaryGuard Home">
+      <span class="logo" aria-hidden="true">BG</span>
+      <span class="brand-text">BoundaryGuard</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/agents.html">Features</a>
+      <a href="/security.html">Security</a>
+      <a href="/report.html">Report</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/contact.html">Contact</a>
+      <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
+      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Results & AI Workflow</h1>
+      <p class="subtle">How BoundaryGuard turns real‑world work patterns into a clear, actionable risk score.</p>
+    </div>
+    <article class="container prose">
+      <h2>Defining the Problem and the Data</h2>
+      <p>Our goal is to predict a user’s Burnout Risk Score (BRS) on a 0–100 scale and act before risk turns into attrition. We combine privacy‑preserving signals your tools already emit:</p>
+      <ul>
+        <li><strong>Slack/Teams metadata:</strong> after‑hours message ratio, thread length, response latency, channel churn (no message content).</li>
+        <li><strong>Calendar patterns:</strong> meeting density (hrs/week), average meeting length, meeting‑free blocks per day, evening/weekend events.</li>
+        <li><strong>HRIS context:</strong> anonymized team/role/tenure for segmentation and trend analysis.</li>
+      </ul>
+      <p class="note">Example week: 9h meetings, 22% after‑hours messages, 1 meeting‑free block/day → BRS +12 vs baseline.</p>
+
+      <h2>From Exploration to Model Choice</h2>
+      <p><strong>EDA highlights:</strong> Teams with high after‑hours ratios and fewer focus blocks show consistently higher BRS and higher voluntary attrition. Correlation between after‑hours ratio and attrition is strong (illustrative r &gt; 0.65).</p>
+      <p><strong>Why ensembles:</strong> We use an ensemble regressor (XGBoost/Random Forest) to predict a continuous BRS while capturing non‑linear interactions. Feature importance explains “why” risk moved, which builds user trust and helps HR prioritize changes.</p>
+
+      <h2>Training, Validation, and Quality</h2>
+      <ul>
+        <li><strong>Data & labels:</strong> Historical behavioral metadata, time‑delayed labels (burnout/attrition proxy).</li>
+        <li><strong>Validation:</strong> K‑fold CV across teams and periods; grid search over trees, depth, learning rate.</li>
+        <li><strong>Targets:</strong> RMSE &lt; 5.0 for BRS; thresholded alerts tuned for high recall to avoid missed cases.</li>
+      </ul>
+      <h3>Table 1: Ensemble Model Performance (Threshold &gt; 80)</h3>
+      <table class="table">
+        <thead><tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Precision</strong></td><td><strong>78.3%</strong></td><td>78.3% of flagged high‑risk actually experienced burnout/attrition.</td></tr>
+          <tr><td><strong>Recall</strong></td><td><strong>85.1%</strong></td><td>High recall minimizes costly false negatives (missed cases).</td></tr>
+          <tr><td><strong>F1‑Score</strong></td><td><strong>81.6%</strong></td><td>Harmonic mean of precision and recall.</td></tr>
+          <tr><td><strong>ROC AUC</strong></td><td><strong>0.89</strong></td><td>Strong class separability.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How the Multi‑Agent System Acts</h2>
+      <table class="table">
+        <thead><tr><th>AI Agent</th><th>Role</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Workload Monitoring</strong></td><td>Calculates BRS in real‑time</td><td>BRS and feature importance</td></tr>
+          <tr><td><strong>Boundary Enforcement</strong></td><td>Automated actions by team BRS threshold</td><td>Defer non‑urgent pings after hours</td></tr>
+          <tr><td><strong>Personalized Nudge</strong></td><td>Private intervention at individual threshold</td><td>Break prompts and scheduling hints</td></tr>
+          <tr><td><strong>Analytics</strong></td><td>Aggregated, anonymized insights</td><td>Team/department trend dashboards</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Example intervention: Team BRS exceeds 70 at 6:05pm → Enforcement defers low‑priority messages until 7:00am; individuals crossing 75 receive a private nudge to log a 10‑minute break.</p>
+
+      <h3>Example inputs and their estimated BRS impact</h3>
+      <table class="table">
+        <thead><tr><th>Signal</th><th>Delta vs baseline</th><th>Typical BRS effect</th></tr></thead>
+        <tbody>
+          <tr><td>After‑hours message ratio</td><td>+15%</td><td>+6</td></tr>
+          <tr><td>Meeting density</td><td>+4 hrs/week</td><td>+5</td></tr>
+          <tr><td>Meeting‑free blocks</td><td>−1 per day</td><td>+3</td></tr>
+          <tr><td>Response latency</td><td>−40% (faster)</td><td>+2</td></tr>
+          <tr><td>Nudges accepted</td><td>+3 per week</td><td>−4</td></tr>
+        </tbody>
+      </table>
+
+      <p>These mappings are calibrated from historical patterns and evolve as the system learns from your organization. The key is simple: fewer after‑hours pings and more protected focus time → lower BRS → healthier teams.</p>
+
+      <p><a class="btn secondary" href="/agents.html">Explore Agents</a> <a class="btn ghost" href="/report.html">Back to Report</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <a class="brand-minor" href="/">BoundaryGuard</a>
+      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+    </div>
+  </footer>
+</body>
+</html>

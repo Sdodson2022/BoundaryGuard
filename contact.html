@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — BoundaryGuard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BoundaryGuard Home">
+      <span class="logo" aria-hidden="true">BG</span>
+      <span class="brand-text">BoundaryGuard</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/agents.html">Features</a>
+      <a href="/security.html">Security</a>
+      <a href="/report.html">Report</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/contact.html" aria-current="page">Contact</a>
+      <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
+      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header container">
+      <h1>Request a Demo</h1>
+      <p class="subtle">We’ll follow up with details tailored to your company.</p>
+    </div>
+    <article class="container prose">
+      <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="settings-form" style="max-width:720px">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden" aria-hidden="true"><label>Don’t fill this out: <input name="bot-field"></label></p>
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+        <label for="email">Work Email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="company">Company</label>
+        <input id="company" name="company" required>
+        <label for="size">Employee Count</label>
+        <select id="size" name="size">
+          <option value="50-150">50-150</option>
+          <option value="150-500">150-500</option>
+          <option value=">500">500+</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Your goals, tools (Slack/Teams), and timeline..."></textarea>
+        <div class="row" style="margin-top:.75rem">
+          <button type="submit" class="btn primary">Send</button>
+          <a class="btn ghost" href="mailto:info@boundaryguard.example">Email instead</a>
+        </div>
+        <p id="contactMsg" class="form-msg" role="status"></p>
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <a class="brand-minor" href="/">BoundaryGuard</a>
+      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+    </div>
+  </footer>
+</body>
+</html>

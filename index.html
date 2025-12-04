@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0072FF">
+  <title>BoundaryGuard — Your Autonomous Agent for Work-Life Balance</title>
+  <meta name="description" content="BoundaryGuard is the autonomous, data‑driven agent that monitors workload signals and enforces boundaries so you can sustain focus without burnout.">
+  <meta property="og:title" content="BoundaryGuard">
+  <meta property="og:description" content="Your Autonomous Agent for Work-Life Balance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BoundaryGuard Home">
+      <span class="logo" aria-hidden="true">BG</span>
+      <span class="brand-text">BoundaryGuard</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/agents.html">Features</a>
+      <a href="/security.html">Security</a>
+      <a href="/report.html">Report</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/contact.html">Contact</a>
+      <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
+      <a class="btn primary" href="#brs">Check Your BRS</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Your Autonomous Agent for Work-Life Balance</h1>
+        <p class="subtitle">A data‑driven first line of defense against burnout. Objective signals. Automatic enforcement. Sustainable focus.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#brs">Check Your BRS</a>
+          <a class="btn secondary" href="/results.html">See how it works</a>
+          <a class="btn ghost" href="/report.html">Explore the report</a>
+        </div>
+        <p class="system-line">The system is on guard.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="mini-head">
+          <h4>Burnout Prevention</h4>
+          <span class="subtle">This month</span>
+        </div>
+        <div class="mini-chart">
+          <svg viewBox="0 0 300 140" preserveAspectRatio="none" aria-label="Burnout prevention trend">
+            <path id="miniChartPath" d=""/>
+          </svg>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Burnout prevented</span><strong id="kpiPrevented">0%</strong></div>
+          <div class="kpi"><span>Breaks taken</span><strong id="kpiBreaks">0</strong></div>
+          <div class="kpi"><span>Minutes recovered</span><strong id="kpiMinutes">0m</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brs" class="brs-section">
+      <div class="section-head">
+        <h2>Burnout Risk Score</h2>
+        <p>Real‑time, objective metric computed from Slack/Teams and Calendar activity.</p>
+        <p class="subtle">BRS is a 0–100 risk index estimated from your work patterns (not content). Lower is better. It updates in real time from message timing and meeting load.</p>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge" id="gauge" role="img" aria-label="Burnout Risk Score gauge" tabindex="0">
+          <svg width="240" height="240" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00C6FF"/>
+                <stop offset="100%" stop-color="#0072FF"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="100" class="g-bg" />
+            <circle cx="120" cy="120" r="100" class="g-fg" stroke="url(#gg)" />
+            <text x="120" y="112" text-anchor="middle" class="g-value" id="gValue">35</text>
+            <text x="120" y="138" text-anchor="middle" class="g-label">BRS</text>
+            <text x="120" y="166" text-anchor="middle" class="g-state" id="gState">Maintain Focus</text>
+          </svg>
+          <div class="g-hint">Tap for insights</div>
+        </div>
+        <div class="insights" id="insights" aria-live="polite" aria-hidden="true">
+          <div class="insights-header">
+            <h3>Leading indicators</h3>
+            <button class="ghost" id="closeInsights" aria-label="Close">Close</button>
+          </div>
+          <ul class="insights-list">
+            <li><span>After‑Hours Message Volume</span><strong>17% above baseline</strong></li>
+            <li><span>Meeting Density</span><strong>9 hours this week</strong></li>
+            <li><span>Context Switching</span><strong>Elevated</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Objective signals, autonomous enforcement, and a calming, professional experience.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="feature" href="/agents.html#monitoring">
+          <h3>Workload Monitoring Agent</h3>
+          <p>Calculates your Burnout Risk Score from real‑time Slack/Teams and Calendar patterns.</p>
+        </a>
+        <a class="feature" href="/agents.html#enforcement">
+          <h3>Boundary Enforcement Agent</h3>
+          <p>Honors your Hard Stop by delaying non‑urgent notifications after hours.</p>
+        </a>
+        <a class="feature" href="/agents.html#nudge">
+          <h3>Personalized Nudge Agent</h3>
+          <p>Prompts a restorative break when BRS rises or deep focus stretches beyond safe limits.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="report" class="container">
+      <div class="section-head">
+        <h2>Explore the Report</h2>
+        <p>Deep dives into the problem, results, and business model.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="/executive-summary.html"><h3>Executive Summary</h3><p>Overview and impact.</p></a>
+        <a class="card" href="/problem.html"><h3>Problem Statement</h3><p>Blurred boundaries and failed interventions.</p></a>
+        <a class="card" href="/results.html"><h3>Results & AI Workflow</h3><p>Data, model, performance, application.</p></a>
+        <a class="card" href="/agents.html"><h3>Multi‑Agent System</h3><p>Monitoring, Enforcement, Nudge, Analytics.</p></a>
+        <a class="card" href="/business.html"><h3>Business Model</h3><p>Canvas and investor rationale.</p></a>
+        <a class="card" href="/pricing.html"><h3>Pricing</h3><p>PEPM tiers and value.</p></a>
+      </div>
+    </section>
+
+    <section id="demo" class="demo">
+      <div class="section-head">
+        <h2>Boundary Settings</h2>
+        <p>Set a daily Hard Stop. Uses 24‑hour format and integrates with Slack/Teams to defer non‑urgent pings.</p>
+      </div>
+      <form id="settingsForm" class="settings-form" novalidate>
+        <label for="hardStop">Hard Stop (24‑hour)</label>
+        <div class="row">
+          <input id="hardStop" name="hardStop" type="time" step="60" inputmode="numeric" placeholder="18:00" pattern="^([01]\\d|2[0-3]):[0-5]\\d$" required>
+          <button type="submit" class="btn primary">Activate</button>
+        </div>
+        <p id="settingsMsg" class="form-msg" role="status"></p>
+      </form>
+
+      <div class="nudge">
+        <h3>Personalized Nudge</h3>
+        <p>Triggers when BRS > 70 or during intense focus. Tap to log a break.</p>
+        <div class="row">
+          <button id="startFocus" class="btn secondary">Start Focus (demo)</button>
+          <button id="bumpBRS" class="btn ghost">Simulate High BRS</button>
+        </div>
+        <div id="toast" class="toast" aria-live="assertive" aria-atomic="true"></div>
+      </div>
+
+      <div class="activity">
+        <h3>Activity Log</h3>
+        <ul id="log" class="log"></ul>
+      </div>
+    </section>
+
+    <section id="security" class="security">
+      <div class="section-head">
+        <h2>Security & Privacy</h2>
+        <p>Designed for enterprise authentication and responsible analytics.</p>
+      </div>
+      <ul class="bullets">
+        <li><strong>SSO via Auth0</strong> Integrated with your HRIS or communication platform.</li>
+        <li><strong>Secure APIs</strong> Real‑time data from Slack/Teams and Google/Outlook Calendar.</li>
+        <li><strong>Anonymized storage</strong> Individual data is anonymized before aggregation for HR insights.</li>
+      </ul>
+      <p><a class="btn secondary" href="/security.html">Learn more</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="brand-minor">BoundaryGuard</div>
+      <a class="btn primary" href="#brs">Check Your BRS</a>
+    </div>
+  </footer>
+</body>
+</html>
