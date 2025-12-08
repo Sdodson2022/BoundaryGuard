@@ -33,20 +33,30 @@
     <article class="container prose">
       <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="settings-form" style="max-width:720px">
         <input type="hidden" name="form-name" value="contact">
-        <label for="name">Name</label>
-        <input id="name" name="name" required>
-        <label for="email">Work Email</label>
-        <input id="email" name="email" type="email" required>
-        <label for="company">Company</label>
-        <input id="company" name="company" required>
-        <label for="size">Employee Count</label>
-        <select id="size" name="size">
-          <option value="50-150">50-150</option>
-          <option value="150-500">150-500</option>
-          <option value=">500">500+</option>
-        </select>
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Your goals, tools (Slack/Teams), and timeline..."></textarea>
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Work Email:</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="form-group">
+          <label for="company">Company:</label>
+          <input id="company" name="company" required>
+        </div>
+        <div class="form-group">
+          <label for="size">Employee Count:</label>
+          <select id="size" name="size">
+            <option value="50-150">50-150</option>
+            <option value="150-500">150-500</option>
+            <option value=">500">500+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Anything else we need to know:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Your goals, tools (Slack/Teams), and timeline..."></textarea>
+        </div>
         <div class="row" style="margin-top:.75rem">
           <button type="submit" class="btn primary">Send</button>
           <a class="btn ghost" href="mailto:info@boundaryguard.example">Email instead</a>
