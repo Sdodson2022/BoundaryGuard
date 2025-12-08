@@ -54,6 +54,8 @@
   const settingsMsg = $('#settingsMsg');
   const toast = $('#toast');
   let toastHandler;
+  const countdownEl = $('#countdownTimer');
+  let countdownInterval = null;
 
   function showToast(msg,action){
     if(!toast){ return; }
@@ -67,6 +69,43 @@
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
   }
 
+  function nextStopDate(timeStr){
+    if(!validateTime(timeStr)) return null;
+    const [hh, mm] = timeStr.split(':').map(Number);
+    const now = new Date();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+    if(target <= now) target.setDate(target.getDate() + 1);
+    return target;
+  }
+
+  function formatHMS(ms){
+    const totalSec = Math.max(0, Math.floor(ms/1000));
+    const h = Math.floor(totalSec/3600);
+    const m = Math.floor((totalSec%3600)/60);
+    const s = totalSec%60;
+    const pad = v => String(v).padStart(2,'0');
+    return `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  function startCountdown(timeStr){
+    if(!countdownEl || !validateTime(timeStr)){
+      if(countdownEl) countdownEl.textContent = 'Set a Hard Stop to start the countdown.';
+      return;
+    }
+    if(countdownInterval) clearInterval(countdownInterval);
+    const tick = () => {
+      const target = nextStopDate(timeStr);
+      if(!target){
+        countdownEl.textContent = 'Set a Hard Stop to start the countdown.';
+        return;
+      }
+      const ms = target - new Date();
+      countdownEl.textContent = `Next Hard Stop in ${formatHMS(ms)} (at ${timeStr})`;
+    };
+    tick();
+    countdownInterval = setInterval(tick, 1000);
+  }
+
   if(form){
     form.addEventListener('submit',(e)=>{
       e.preventDefault();
@@ -78,6 +117,7 @@
       localStorage.setItem('bg_hard_stop',t);
       if(settingsMsg) settingsMsg.textContent = 'Boundary Enforcement Agent active. Non‑urgent notifications will be deferred after ' + t + '.';
       showToast('Hard Stop set for '+t);
+      startCountdown(t);
     });
   }
 
@@ -194,7 +234,13 @@
   }
 
   const savedStop = localStorage.getItem('bg_hard_stop');
-  if(savedStop && hardStop){ hardStop.value = savedStop; if(settingsMsg) settingsMsg.textContent = 'Hard Stop: '+savedStop+' (active)'; }
+  if(savedStop && hardStop){
+    hardStop.value = savedStop;
+    if(settingsMsg) settingsMsg.textContent = 'Hard Stop: '+savedStop+' (active)';
+    startCountdown(savedStop);
+  }else{
+    if(countdownEl) countdownEl.textContent = 'Set a Hard Stop to start the countdown.';
+  }
 
   // Glossary search filter
   const glossarySearch = $('#glossarySearch');

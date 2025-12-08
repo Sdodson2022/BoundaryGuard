@@ -3,32 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Results & AI Workflow — BoundaryGuard</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script defer src="/app.js"></script>
+  <title>About Us — BoundaryGuard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="BoundaryGuard Home">
+    <a class="brand" href="index.html" aria-label="BoundaryGuard Home">
       <span class="logo" aria-hidden="true">BG</span>
       <span class="brand-text">BoundaryGuard</span>
     </a>
     <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/agents.html">Features</a>
-      <a href="/security.html">Security</a>
-      <a href="/report.html">Report</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/contact.html">Contact</a>
-      <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
-      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+      <a href="index.html">Home</a>
+      <a href="agents.html">Features</a>
+      <a href="security.html">Security</a>
+      <a href="report.html">Important Information</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn primary" href="index.html#brs">Check Your BRS</a>
     </nav>
   </header>
 
   <main>
     <div class="page-header container">
-      <h1>Results & AI Workflow</h1>
+      <h1>About Us</h1>
       <p class="subtle">How BoundaryGuard turns real‑world work patterns into a clear, actionable risk score.</p>
     </div>
     <article class="container prose">
@@ -51,7 +50,7 @@
         <li><strong>Validation:</strong> K‑fold CV across teams and periods; grid search over trees, depth, learning rate.</li>
         <li><strong>Targets:</strong> RMSE &lt; 5.0 for BRS; thresholded alerts tuned for high recall to avoid missed cases.</li>
       </ul>
-      <h3>Table 1: Ensemble Model Performance (Threshold &gt; 80)</h3>
+      <h3>Ensemble Model Performance (Threshold &gt; 80)</h3>
       <table class="table">
         <thead><tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr></thead>
         <tbody>
@@ -88,14 +87,55 @@
 
       <p>These mappings are calibrated from historical patterns and evolve as the system learns from your organization. The key is simple: fewer after‑hours pings and more protected focus time → lower BRS → healthier teams.</p>
 
-      <p><a class="btn secondary" href="/agents.html">Explore Agents</a> <a class="btn ghost" href="/report.html">Back to Report</a></p>
+      <h2>End‑to‑end workflow</h2>
+      <ol>
+        <li><strong>Collect objective signals:</strong> Slack/Teams and Calendar metadata (never message content) enter a secure ingestion layer.</li>
+        <li><strong>Feature engineering:</strong> We derive leading indicators such as after‑hours ratio, meeting density, response latency, focus‑block availability, and context switching.</li>
+        <li><strong>Risk scoring:</strong> An ensemble model estimates the continuous BRS (0–100) and produces feature importance to explain movements.</li>
+        <li><strong>Policy evaluation:</strong> Agent policies check BRS against team/individual thresholds and current time windows (e.g., Hard Stop).</li>
+        <li><strong>Autonomous action:</strong> If conditions are met, the Enforcement Agent defers non‑urgent pings and the Nudge Agent privately prompts breaks or scheduling changes.</li>
+        <li><strong>Learning loop:</strong> Outcomes (e.g., breaks taken, reduced after‑hours) feed back into the model and policy tuning.</li>
+      </ol>
+
+      <h2>Prevention mechanics</h2>
+      <ul>
+        <li><strong>Boundary enforcement:</strong> When a team BRS is high after hours, low‑priority notifications are queued until the next work window.</li>
+        <li><strong>Focus protection:</strong> During “Deep Work” windows, optional batching delays non‑urgent pings to reduce context switching.</li>
+        <li><strong>Personalized nudges:</strong> If an individual’s BRS spikes or focus exceeds a healthy interval, a private nudge suggests a short break.</li>
+        <li><strong>Explainability:</strong> Feature importance clarifies what drove risk (e.g., “after‑hours +12”, “meetings +5”), building trust and enabling targeted fixes.</li>
+      </ul>
+
+      <h2>How HR uses BoundaryGuard</h2>
+      <table class="table">
+        <thead><tr><th>Insight</th><th>What it shows</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Team BRS trend</strong></td><td>Weekly BRS by team/department</td><td>Spot rising risk early and measure impact of interventions</td></tr>
+          <tr><td><strong>After‑hours ratio</strong></td><td>% of messages outside work windows</td><td>Objective indicator of boundary erosion</td></tr>
+          <tr><td><strong>Focus‑block availability</strong></td><td>Avg. meeting‑free blocks/day</td><td>Predictor of sustained productivity and lower BRS</td></tr>
+          <tr><td><strong>Nudges accepted</strong></td><td>Breaks taken per week</td><td>Behavior change and wellness engagement signal</td></tr>
+          <tr><td><strong>Prevented after‑hours pings</strong></td><td># deferred notifications</td><td>Direct evidence of boundary protection</td></tr>
+        </tbody>
+      </table>
+      <p class="subtle">HR views are aggregated/anonymized; individual BRS remains private to the user. Only approved roles see departmental trends.</p>
+
+      <h2>Alerting and thresholds</h2>
+      <ul>
+        <li><strong>Individual:</strong> Private nudge when BRS ≥ configurable threshold (e.g., 75) or extended focus without breaks.</li>
+        <li><strong>Team:</strong> Enforcement activates when team median BRS ≥ threshold during off‑hours.</li>
+        <li><strong>Org dashboards:</strong> Weekly digest highlights teams with rising BRS, elevated after‑hours, or shrinking focus blocks.</li>
+      </ul>
+
+      <h3>Example scenario</h3>
+      <p>It’s 6:05pm and Team A’s median BRS is 72. Enforcement defers low‑priority pings until 7:00am. Two individuals cross 75; they receive a private nudge to log a 10‑minute break. The next morning, after‑hours ratio drops 18% week‑over‑week and BRS falls by 7 points.</p>
+
+      <p><a class="btn secondary" href="agents.html">Explore Agents</a> <a class="btn ghost" href="report.html">Back to Important Information</a></p>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner container">
-      <a class="brand-minor" href="/">BoundaryGuard</a>
-      <a class="btn primary" href="/index.html#brs">Check Your BRS</a>
+      <a class="brand-minor" href="index.html">BoundaryGuard</a>
+      <a class="btn primary" href="index.html#brs">Check Your BRS</a>
     </div>
   </footer>
 </body>

@@ -9,25 +9,24 @@
   <meta property="og:title" content="BoundaryGuard">
   <meta property="og:description" content="Your Autonomous Agent for Work-Life Balance.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/og.svg">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:image" content="og.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="BoundaryGuard Home">
+    <a class="brand" href="index.html" aria-label="BoundaryGuard Home">
       <span class="logo" aria-hidden="true">BG</span>
       <span class="brand-text">BoundaryGuard</span>
     </a>
     <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/agents.html">Features</a>
-      <a href="/security.html">Security</a>
-      <a href="/report.html">Report</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/contact.html">Contact</a>
-      <button id="themeToggle" class="ghost" aria-label="Toggle theme">Theme</button>
+      <a href="index.html">Home</a>
+      <a href="agents.html">Features</a>
+      <a href="security.html">Security</a>
+      <a href="report.html">Important Information</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
       <a class="btn primary" href="#brs">Check Your BRS</a>
     </nav>
   </header>
@@ -39,8 +38,8 @@
         <p class="subtitle">A data‑driven first line of defense against burnout. Objective signals. Automatic enforcement. Sustainable focus.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#brs">Check Your BRS</a>
-          <a class="btn secondary" href="/results.html">See how it works</a>
-          <a class="btn ghost" href="/report.html">Explore the report</a>
+          <a class="btn secondary" href="results.html">See how it works</a>
+          <a class="btn ghost" href="report.html">About Us</a>
         </div>
         <p class="system-line">The system is on guard.</p>
       </div>
@@ -105,15 +104,15 @@
         <p>Objective signals, autonomous enforcement, and a calming, professional experience.</p>
       </div>
       <div class="feature-grid">
-        <a class="feature" href="/agents.html#monitoring">
+        <a class="feature" href="agents.html#monitoring">
           <h3>Workload Monitoring Agent</h3>
           <p>Calculates your Burnout Risk Score from real‑time Slack/Teams and Calendar patterns.</p>
         </a>
-        <a class="feature" href="/agents.html#enforcement">
+        <a class="feature" href="agents.html#enforcement">
           <h3>Boundary Enforcement Agent</h3>
           <p>Honors your Hard Stop by delaying non‑urgent notifications after hours.</p>
         </a>
-        <a class="feature" href="/agents.html#nudge">
+        <a class="feature" href="agents.html#nudge">
           <h3>Personalized Nudge Agent</h3>
           <p>Prompts a restorative break when BRS rises or deep focus stretches beyond safe limits.</p>
         </a>
@@ -122,16 +121,16 @@
 
     <section id="report" class="container">
       <div class="section-head">
-        <h2>Explore the Report</h2>
+        <h2>About Us</h2>
         <p>Deep dives into the problem, results, and business model.</p>
       </div>
       <div class="cards">
-        <a class="card" href="/executive-summary.html"><h3>Executive Summary</h3><p>Overview and impact.</p></a>
-        <a class="card" href="/problem.html"><h3>Problem Statement</h3><p>Blurred boundaries and failed interventions.</p></a>
-        <a class="card" href="/results.html"><h3>Results & AI Workflow</h3><p>Data, model, performance, application.</p></a>
-        <a class="card" href="/agents.html"><h3>Multi‑Agent System</h3><p>Monitoring, Enforcement, Nudge, Analytics.</p></a>
-        <a class="card" href="/business.html"><h3>Business Model</h3><p>Canvas and investor rationale.</p></a>
-        <a class="card" href="/pricing.html"><h3>Pricing</h3><p>PEPM tiers and value.</p></a>
+        <a class="card" href="executive-summary.html"><h3>Executive Summary</h3><p>Overview and impact.</p></a>
+        <a class="card" href="problem.html"><h3>Problem Statement</h3><p>Blurred boundaries and failed interventions.</p></a>
+        <a class="card" href="results.html"><h3>About Us</h3><p>Data, model, performance, application.</p></a>
+        <a class="card" href="agents.html"><h3>Multi‑Agent System</h3><p>Monitoring, Enforcement, Nudge, Analytics.</p></a>
+        <a class="card" href="business.html"><h3>Business Model</h3><p>Canvas and investor rationale.</p></a>
+        <a class="card" href="pricing.html"><h3>Pricing</h3><p>PEPM tiers and value.</p></a>
       </div>
     </section>
 
@@ -147,6 +146,7 @@
           <button type="submit" class="btn primary">Activate</button>
         </div>
         <p id="settingsMsg" class="form-msg" role="status"></p>
+        <p id="countdownTimer" class="form-msg" aria-live="polite"></p>
       </form>
 
       <div class="nudge">
@@ -175,7 +175,7 @@
         <li><strong>Secure APIs</strong> Real‑time data from Slack/Teams and Google/Outlook Calendar.</li>
         <li><strong>Anonymized storage</strong> Individual data is anonymized before aggregation for HR insights.</li>
       </ul>
-      <p><a class="btn secondary" href="/security.html">Learn more</a></p>
+      <p><a class="btn secondary" href="security.html">Learn more</a></p>
     </section>
   </main>
 
